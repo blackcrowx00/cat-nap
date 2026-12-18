@@ -33,7 +33,9 @@ function restore() {
   if (saved && saved.seen && typeof saved.seen === 'object') seen = { howTo: !!saved.seen.howTo };
   const g = saved && saved.game;
   const lvl = g && g.state && LEVELS[g.state.n - 1];
-  if (lvl && !g.state.won && g.state.size === lvl.size && Array.isArray(g.state.cells) && g.state.cells.length === lvl.size * lvl.size && isOpen(progress, lvl.n)) {
+  const fresh = lvl && newGame(lvl);
+  const same = fresh && JSON.stringify(g.state.rugs) === JSON.stringify(fresh.rugs) && JSON.stringify(g.state.answer) === JSON.stringify(fresh.answer);
+  if (same && !g.state.won && Array.isArray(g.state.cells) && g.state.cells.length === lvl.size * lvl.size && Array.isArray(g.state.history) && isOpen(progress, lvl.n)) {
     game = { state: g.state, ms: Number.isFinite(g.ms) ? g.ms : 0 };
   }
 }
@@ -58,7 +60,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     stopClock();
     persist();
-  } else if (!$('game').hidden) startClock();
+  } else if (!$('game').hidden && $('modal-back').hidden) startClock();
 });
 
 // ---------- screens ----------
@@ -120,6 +122,8 @@ function startLevel(n) {
 
 function renderGame() {
   const s = game.state;
+  // Cells never shrink below 44px; on a short screen the page scrolls instead.
+  $('board').style.setProperty('--board-min', `${44 * s.size + 6}px`);
   drawBoard($('board'), s, { autoDots: progress.settings.autoDots, patterns: progress.settings.patterns, preview, flash });
   const done = new Set(rugsDone(s));
   let tray = '';
@@ -169,7 +173,7 @@ function conflictReason(s) {
       if (rowOf(s.size, a) === rowOf(s.size, b)) return 'Two cats in one row.';
       if (colOf(s.size, a) === colOf(s.size, b)) return 'Two cats in one column.';
       if (s.rugs[a] === s.rugs[b]) return 'Two cats on one rug.';
-      if (neighbors(s.size, a).includes(b)) return "Those cats are touching. They need their space.";
+      if (neighbors(s.size, a, RULES.touchDiagonal).includes(b)) return "Those cats are touching. They need their space.";
     }
   }
   return '';
@@ -191,7 +195,7 @@ function finish() {
       `<div class="win-art">${catImage(110, SLEEP_Z)}</div>
        <p class="win-stars" aria-label="${s.stars} stars">${'★'.repeat(s.stars)}${'☆'.repeat(RULES.starsMax - s.stars)}</p>
        <p class="win-time">Time ${formatTime(ms)}.${record}</p>
-       ${s.stars < RULES.starsMax ? `<p class="small">Hints used: ${s.hints}. Play it again with no hints for 3 stars.</p>` : ''}
+       ${s.stars < RULES.starsMax ? `<p class="small">Hints used: ${s.hints}. Play it again with no hints for ${RULES.starsMax} stars.</p>` : ''}
        ${last ? `<p>You finished all ${COUNT} levels. More are on the way!</p>` : ''}`,
       [
         last
@@ -321,7 +325,7 @@ function wire() {
   $('undo-btn').addEventListener('click', () => dispatch({ type: 'undo' }));
   $('hint-btn').addEventListener('click', () => dispatch({ type: 'hint' }));
   $('restart-btn').addEventListener('click', () =>
-    showModal('Start over?', '<p>This clears the board. Your time keeps going, and all 3 stars are possible again.</p>', [
+    showModal('Start over?', `<p>This clears the board. Your time keeps going, and all ${RULES.starsMax} stars are possible again.</p>`, [
       { id: 'restart-yes', label: 'Start over', main: true, onClick: () => dispatch({ type: 'restart' }) },
       { id: 'restart-no', label: 'Keep going' },
     ]),

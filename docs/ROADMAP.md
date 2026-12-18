@@ -8,7 +8,7 @@
 - [x] 15 levels, 5x5 to 8x8, harder reasoning as they go (R18)
 - [x] Phone UI: home, levels, game, How to play, Settings (helper dots, rug patterns, tap order)
 - [x] Saving and resume (R16), offline service worker and Home Screen icon (R17)
-- [x] Tests: 44 unit tests (every rule in docs/RULES.md), 15 browser tests on iPhone-sized screens, simulator (3,000 games, 0 stuck)
+- [x] Tests: 44 unit tests (every rule in docs/RULES.md), 17 browser tests on iPhone-sized screens (including Safari with toolbars), simulator (3,000 games, 0 stuck)
 - [ ] Owner: create the GitHub repository, then switch on GitHub Pages (Settings, Pages, Source: GitHub Actions)
 - [ ] Play-test on the family's iPhones
 

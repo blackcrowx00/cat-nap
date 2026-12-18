@@ -56,3 +56,19 @@ test('every level fits the smallest iPhone with cells at least 44px and no sidew
   }
   await context.close();
 });
+
+test('in Safari with its toolbars on the smallest iPhone, board cells still stay at least 44px', async () => {
+  const { page, context } = await openPage(env, { phone: 'iphoneSESafari', save: progressSave(15) });
+  for (const n of [1, 15]) {
+    await page.click('#game-back').catch(() => {});
+    await page.click('#levels-btn');
+    await page.click(`.level-btn[data-level="${n}"]`);
+    const m = await page.evaluate(() => {
+      const cells = [...document.querySelectorAll('#board .cell')].map((c) => c.getBoundingClientRect());
+      return { min: Math.min(...cells.map((r) => Math.min(r.width, r.height))), scrollW: document.scrollingElement.scrollWidth, width: innerWidth };
+    });
+    assert.ok(m.min >= 44, `level ${n}: cells ${m.min.toFixed(1)}px`);
+    assert.ok(m.scrollW <= m.width, `level ${n}: sideways scrolling`);
+  }
+  await context.close();
+});

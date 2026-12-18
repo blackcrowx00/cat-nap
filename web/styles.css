@@ -272,7 +272,7 @@ h1 {
 
 .board {
   /* At 8 cells wide on a 375px phone each cell stays at least 44px. */
-  width: min(calc(100vw - 12px), calc(100dvh - 250px), 548px);
+  width: max(var(--board-min, 0px), min(calc(100vw - 12px), calc(100dvh - 250px), 548px));
   height: auto;
   aspect-ratio: 1;
   touch-action: none;

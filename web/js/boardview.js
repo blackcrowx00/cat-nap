@@ -99,9 +99,13 @@ export function attachInput(svg, handlers) {
   svg.addEventListener('pointermove', (ev) => {
     if (!drag || ev.pointerId !== drag.id) return;
     const cell = cellAt(ev);
-    if (cell == null || drag.cells.includes(cell)) return;
+    const last = drag.cells[drag.cells.length - 1];
+    if (cell == null || cell === last) return;
+    // A fast swipe can jump over cells; fill in every cell on the way (R5).
+    const size = handlers.getState().size;
+    for (const c of cellsBetween(size, last, cell)) if (!drag.cells.includes(c)) drag.cells.push(c);
+    if (drag.cells.length < 2) return;
     drag.moved = true;
-    drag.cells.push(cell);
     handlers.onPreview({ cells: new Set(drag.cells), to: drag.to });
   });
   const end = (ev) => {
@@ -115,4 +119,19 @@ export function attachInput(svg, handlers) {
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
+}
+
+/** Cells on a straight line from a (not included) to b (included). */
+export function cellsBetween(size, a, b) {
+  const [r0, c0] = [Math.floor(a / size), a % size];
+  const [r1, c1] = [Math.floor(b / size), b % size];
+  const steps = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0));
+  const out = [];
+  for (let i = 1; i <= steps; i++) {
+    const r = Math.round(r0 + ((r1 - r0) * i) / steps);
+    const c = Math.round(c0 + ((c1 - c0) * i) / steps);
+    const cell = r * size + c;
+    if (out[out.length - 1] !== cell) out.push(cell);
+  }
+  return out;
 }

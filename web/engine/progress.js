@@ -2,7 +2,7 @@
 // Pure functions only.
 //   { v: 1, unlocked: 3, best: { "1": { stars: 3, ms: 41000 } }, settings: {...} }
 
-import { SETTINGS_DEFAULTS } from './rules.js';
+import { SETTINGS_DEFAULTS, RULES } from './rules.js';
 
 export function emptyProgress() {
   return { v: 1, unlocked: 1, best: {}, settings: { ...SETTINGS_DEFAULTS } };
@@ -20,7 +20,7 @@ export function cleanProgress(raw, levelCount) {
     for (const [k, v] of Object.entries(raw.best)) {
       const n = Number(k);
       if (!Number.isInteger(n) || n < 1 || n > levelCount || !v || typeof v !== 'object') continue;
-      const stars = Number.isInteger(v.stars) ? Math.min(Math.max(v.stars, 0), 3) : 0;
+      const stars = Number.isInteger(v.stars) ? Math.min(Math.max(v.stars, 0), RULES.starsMax) : 0;
       const ms = Number.isFinite(v.ms) && v.ms > 0 ? Math.round(v.ms) : null;
       p.best[n] = { stars, ms };
       if (n + 1 > p.unlocked) p.unlocked = Math.min(n + 1, levelCount);

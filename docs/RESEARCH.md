@@ -1,7 +1,7 @@
 # Research: the cat puzzle the owner showed us
 
 Breakdown of the owner's 81-second screen recording of "Meowdoku" (App Store),
-level 339, made 2026-12-18. The App Store page itself couldn't be read from
+level 339 (the number on screen in the recording), made 2026-12-18. The App Store page itself couldn't be read from
 our build machine (that site is blocked there), so this comes from the
 recording and from how this puzzle type usually works.
 

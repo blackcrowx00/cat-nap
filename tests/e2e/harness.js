@@ -6,6 +6,8 @@ export const PHONES = {
   iphone13: { ...devices['iPhone 13'], deviceScaleFactor: 1 },
   // iPhone SE size, the smallest current iPhone screen.
   iphoneSE: { ...devices['iPhone 13'], viewport: { width: 375, height: 667 }, screen: { width: 375, height: 667 }, deviceScaleFactor: 1 },
+  // iPhone SE in Safari with its toolbars showing (the first visit, before Add to Home Screen).
+  iphoneSESafari: { ...devices['iPhone 13'], viewport: { width: 375, height: 548 }, screen: { width: 375, height: 667 }, deviceScaleFactor: 1 },
 };
 
 export async function setup() {

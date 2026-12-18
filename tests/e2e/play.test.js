@@ -62,6 +62,18 @@ test('R5 dragging across a row marks every cell in it as one undo step (R8)', as
   await context.close();
 });
 
+test('R5 a fast swipe still marks every cell it passes over', async () => {
+  const { page, context } = await startLevel1();
+  const a = await page.locator('#board .cell[data-cell="0"]').boundingBox();
+  const b = await page.locator('#board .cell[data-cell="4"]').boundingBox();
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 1 });
+  await page.mouse.up();
+  assert.deepEqual((await cellStates(page)).slice(0, 5), ['mark', 'mark', 'mark', 'mark', 'mark']);
+  await context.close();
+});
+
 test('R7 touching cats turn red with a plain reason, and nothing is taken away', async () => {
   const { page, context } = await startLevel1();
   // Two corner-touching cells on different rugs.
