@@ -2,7 +2,7 @@
 
 A free, ad-free, offline cat logic puzzle for the family. Put one cat in every
 row, every column and on every rug; cats never touch, not even at the corners.
-15 levels to start (5x5 up to 8x8), every one proven solvable without
+25 levels (5x5 up to 10x10), every one proven solvable without
 guessing. Free hints, unlimited undo, no lives, no ads, no tracking.
 
 **Play:** https://blackcrowx00.github.io/cat-nap/ (after GitHub Pages is

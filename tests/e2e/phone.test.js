@@ -34,6 +34,11 @@ test('every button is at least 44x44 on the smallest iPhone (home, levels, game,
   assert.deepEqual(await tooSmall(page, '#levels button'), []);
   await page.click('.level-btn[data-level="1"]');
   assert.deepEqual(await tooSmall(page, '#game button'), []);
+  // R19: buttons stay 44px on the biggest board too.
+  await page.click('#game-back');
+  await page.click('#levels-btn');
+  await page.click('.level-btn[data-level="25"]');
+  assert.deepEqual(await tooSmall(page, '#game button'), []);
   await page.click('#restart-btn');
   await waitModal(page);
   assert.deepEqual(await tooSmall(page, '#modal button'), []);
