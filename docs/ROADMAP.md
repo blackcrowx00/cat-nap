@@ -20,7 +20,14 @@
 - [x] Tests: 45 unit tests, 18 browser tests, simulator (5,000 games, 0 stuck)
 - [ ] Play-test the 9x9 and 10x10 boards on the family's iPhones: are the cells big enough to tap?
 
+## Phase 3: 500 levels (2026-12-19, version 0.3.0)
+
+- [x] Levels 26-500 in five blocks, 8x8 to 10x10, harder block by block (R18)
+- [x] Every level proven: one answer, no guessing (unit tests, simulator, CI rebuild check)
+- [x] Level list in groups of 50 (Oriole)
+- [x] Tests: 47 unit tests, browser tests, simulator (14,500 games on 500 levels, 0 stuck)
+- [ ] Play-test some late levels (300+): hard enough, or too hard?
+
 ## Next (ask the owner first)
 
-- More levels (the generator can make hundreds; the curve needs extending).
 - Possible: a daily puzzle, sounds, a family leaderboard like Kit's Color Splash.

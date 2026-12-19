@@ -26,6 +26,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run simulate
+      - run: npm run levels -- --check
       - run: npm run test:e2e
 
   publish:

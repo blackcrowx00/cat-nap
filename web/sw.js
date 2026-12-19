@@ -2,7 +2,7 @@
 // opens and plays with no internet. Bump VERSION (here and in version.js) for
 // every release; a test checks they match and that FILES lists every file.
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE = `cat-nap-${VERSION}`;
 
 const FILES = [
