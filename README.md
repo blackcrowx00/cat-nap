@@ -2,7 +2,7 @@
 
 A free, ad-free, offline cat logic puzzle for the family. Put one cat in every
 row, every column and on every rug; cats never touch, not even at the corners.
-25 levels (5x5 up to 10x10), every one proven solvable without
+500 levels (5x5 up to 10x10), every one proven solvable without
 guessing. Free hints, unlimited undo, no lives, no ads, no tracking.
 
 **Play:** https://blackcrowx00.github.io/cat-nap/ (after GitHub Pages is
@@ -16,7 +16,7 @@ npm start           # http://localhost:8080 (and your Wi-Fi address for a phone)
 npm test            # unit tests: rules, levels, solver, saving, project checks
 npm run test:e2e    # browser tests on iPhone-sized screens (Chromium)
 npm run simulate    # thousands of random games, 0 stuck games
-npm run levels      # rebuild web/data/levels.js from LEVEL_CURVE (a second or two)
+npm run levels      # rebuild web/data/levels.js from LEVEL_CURVE (about 3 minutes; -- --check to compare only)
 npm run icons       # re-render the PNG icons from web/icons/icon.svg
 ```
 

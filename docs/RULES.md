@@ -51,11 +51,15 @@ Every rule has an ID. Each ID must appear in the name of at least one test
   by reasoning alone, never by guessing. The game's own reasoning solver
   (`web/engine/solver.js`) must finish it, and the hardest step it needs must be
   the level's `tech` in `LEVEL_CURVE`.
-- **R18 The curve.** Levels follow `LEVEL_CURVE`: 25 levels growing from a 5x5
-  board (5 cats, 5 rugs) to 10x10 (10 cats, 10 rugs), with harder reasoning
-  steps as they go. Levels 1-15 go up to 8x8, 16-20 are 9x9, 21-25 are 10x10.
-  New levels are only ever added after the old ones, so a level never changes
-  once people have played it.
+- **R18 The curve.** Levels follow `LEVEL_CURVE`: 500 levels growing from a
+  5x5 board (5 cats, 5 rugs) to 10x10 (10 cats, 10 rugs), with harder
+  reasoning steps as they go. Levels 1-15 go up to 8x8, 16-20 are 9x9, 21-25
+  are 10x10. Levels 26-500 come in blocks (`CURVE_BLOCKS`: 26-100, 101-200,
+  201-300, 301-400, 401-500) that mix 8x8 to 10x10 boards in a pattern of 10,
+  with easier levels between hard ones; each block asks for the hardest
+  reasoning step more often (`minSteps`) than the one before. New levels are
+  only ever added after the old ones, so a level never changes once people
+  have played it.
 - **R19 Big boards.** Board cells are at least `cellPx` (44) pixels on the
   smallest iPhone, except on boards `bigBoardFrom` (9) or more cells wide,
   where they may shrink to `bigBoardCellPx` (34) so the whole board fits the

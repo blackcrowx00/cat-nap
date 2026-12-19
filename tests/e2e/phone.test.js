@@ -46,9 +46,12 @@ test('every button is at least 44x44 on the smallest iPhone (home, levels, game,
   await context.close();
 });
 
-test('R19 every level fits the smallest iPhone: 44px cells up to 8x8, big boards fill the width, no sideways scrolling', async () => {
+test('R19 every board size fits the smallest iPhone: 44px cells up to 8x8, big boards fill the width, no sideways scrolling', async () => {
   const { page, context } = await openPage(env, { phone: 'iphoneSE', save: progressSave(25) });
-  for (const lvl of LEVELS) {
+  // The layout depends only on board size, so check the first level of each size (5x5 to 10x10).
+  const firstOfSize = LEVELS.filter((l, i) => LEVELS.findIndex((m) => m.size === l.size) === i);
+  assert.deepEqual(firstOfSize.map((l) => l.size), [5, 6, 7, 8, 9, 10]);
+  for (const lvl of firstOfSize) {
     await page.click('#game-back').catch(() => {});
     await page.click('#levels-btn');
     await page.click(`.level-btn[data-level="${lvl.n}"]`);

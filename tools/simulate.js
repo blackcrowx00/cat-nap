@@ -2,15 +2,16 @@
 // drags, undoes, starts over and asks for hints, checking the engine never
 // breaks a rule and that hints can always finish the level from wherever the
 // player got to. Prints any failing level and seed; exits 1 on failure.
-//   npm run simulate            (200 games per level)
-//   GAMES=1000 npm run simulate
+//   npm run simulate            (200 games on each of levels 1-25, 20 on each later level)
+//   GAMES=1000 npm run simulate (that many on every level)
 import { LEVELS } from '../web/data/levels.js';
 import { newGame, applyAction, conflicts, CAT } from '../web/engine/engine.js';
 import { Rng } from '../web/engine/rng.js';
-import { countSolutions } from '../web/engine/solver.js';
+import { countSolutions, solveLogic } from '../web/engine/solver.js';
 import { parseRugs } from '../web/engine/grid.js';
 
-const GAMES = Number(process.env.GAMES) || 200;
+const GAMES = Number(process.env.GAMES) || 0;
+const gamesFor = (n) => GAMES || (n <= 25 ? 200 : 20);
 const failures = [];
 
 function check(cond, msg) {
@@ -61,8 +62,10 @@ function playGame(level, seed) {
 const t0 = performance.now();
 let games = 0;
 for (const level of LEVELS) {
-  if (countSolutions(level.size, parseRugs(level.rugs), 2).count !== 1) failures.push(`level ${level.n}: not exactly one answer`);
-  for (let g = 0; g < GAMES; g++) {
+  const rugs = parseRugs(level.rugs);
+  if (countSolutions(level.size, rugs, 2).count !== 1) failures.push(`level ${level.n}: not exactly one answer`);
+  if (!solveLogic(level.size, rugs, { maxTech: level.tech }).solved) failures.push(`level ${level.n}: needs guessing`);
+  for (let g = 0; g < gamesFor(level.n); g++) {
     const seed = level.n * 100003 + g;
     try {
       playGame(level, seed);

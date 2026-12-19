@@ -53,3 +53,18 @@ about 36px, so big boards may go down to 34px cells (R19); buttons stay 44px.
 Chosen over pinch-zoom because it's how the original plays, it needs no extra
 gesture, and drag-to-mark makes small cells easy to fill. The owner also said
 Undo and Hint may sit below the board on short screens (the page scrolls).
+
+## 2026-12-19: 500 levels, all proven completable
+
+The owner asked for levels up to 500, all completable. Levels 26-500 come from
+`CURVE_BLOCKS` in `web/engine/levels.js`: five blocks, each repeating a
+pattern of 10 board sizes and reasoning steps, harder block by block. Boards
+stay at most 10x10 (the biggest that fits the smallest iPhone, R19), so later
+levels get harder by needing the hardest reasoning step more times
+(`minSteps`), not by growing. Every level is checked for exactly one answer
+and solvable without guessing by `npm test`, by `npm run simulate` (which also
+plays random games on every level and finishes each with hints), and in CI by
+`npm run levels -- --check`, which rebuilds all 500 and compares. Levels 1-25
+are unchanged (a test locks them). The generator now checks difficulty on the
+rug numbering players see, which changed no existing level.
+

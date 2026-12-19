@@ -99,9 +99,10 @@ function repair(size, rugs, answer, other, rng) {
 
 /**
  * Make a puzzle. Returns { size, rugs, answer, tech, steps, attempt }.
- * `tech` is the exact hardest reasoning step the puzzle needs.
+ * `tech` is the exact hardest reasoning step the puzzle needs, used at least
+ * `minSteps` times (more uses of the hardest step make a harder level).
  */
-export function generatePuzzle(size, seed, tech, maxAttempts = 4000) {
+export function generatePuzzle(size, seed, tech, maxAttempts = 4000, minSteps = 1) {
   const rng = new Rng(seed);
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const answer = randomAnswer(size, rng);
@@ -117,11 +118,13 @@ export function generatePuzzle(size, seed, tech, maxAttempts = 4000) {
       if (!repair(size, rugs, answer, other, rng)) break;
     }
     if (!unique) continue;
-    const logic = solveLogic(size, rugs, { maxTech: tech });
-    if (!logic.solved || logic.hardest !== tech) continue;
     // Rugs are numbered by the row of their cat; renumber top-left first so
-    // the rug colors read in a natural order.
-    return { size, ...renumber(size, rugs, answer), tech, steps: logic.counts, attempt };
+    // the rug colors read in a natural order. Check the renumbered puzzle,
+    // since that is the one players get.
+    const final = renumber(size, rugs, answer);
+    const logic = solveLogic(size, final.rugs, { maxTech: tech });
+    if (!logic.solved || logic.hardest !== tech || logic.counts[tech] < minSteps) continue;
+    return { size, ...final, tech, steps: logic.counts, attempt };
   }
   throw new Error(`no puzzle found: size ${size}, seed ${seed}, tech ${tech}`);
 }
