@@ -37,4 +37,12 @@ An original game in the "Queens" puzzle genre (inspired by Meowdoku); never copy
 - Update `docs/ROADMAP.md`, add decisions to `docs/DECISIONS.md` (date and reason), commit with a clear message.
 
 ## Crow's Nest studio
-This repo is the Cat Nap room of the owner's agent studio, Crow's Nest (HQ: `blackcrowx00/crows-nest-hq`, see its `CLAUDE.md` and `STATUS.md`). The room's team isn't hired yet, so Corvin (the Chief) does the work here. Branches are `agent/<name>/<short-topic>`, every task ends in a pull request titled `<Name>: <what changed>`, Jack reviews before anything merges, and only the owner merges.
+This repo is the Cat Nap room of the owner's agent studio, Crow's Nest. Everything above still applies to every agent.
+
+- **Corvin (Chief)** runs the whole studio from `blackcrowx00/crows-nest-hq`: its `CLAUDE.md` has the studio map and rules, and its `STATUS.md` is the logbook. He is the only agent the owner talks to. In a session on this repo alone, you are Corvin too: hand the owner's requests to the right agent in `.claude/agents/`, report back in plain, short language, and tell the owner the logbook in `crows-nest-hq` should be updated (or update it if that repo is in the session).
+- **The team:** Plover (puzzle designer), Starling (gameplay engineer), Oriole (UI and art). Jack (Checker) and Rook (Ops) serve every room from HQ. Each file in `.claude/agents/` says what that agent owns.
+- **Only approved work.** New work starts only when the owner asks. Ideas go to the owner as a one-line question, not a branch.
+- **Branches:** one task per branch, named `agent/<name>/<short-topic>`, for example `agent/starling/bigger-boards`.
+- **Pull requests:** every task ends in a pull request into `main` titled `<Name>: <what changed>`. If it's waiting on the owner, start the title with `[Needs you]` and say exactly what's needed in the first line.
+- **The gate:** nothing merges until Jack has reviewed it and `npm test`, `npm run test:e2e` and `npm run simulate` pass. Only the owner merges, or says "merge it".
+- **Keep it cheap:** small tasks, short sessions, no exploring outside the task.
