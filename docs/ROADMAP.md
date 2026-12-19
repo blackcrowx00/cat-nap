@@ -24,7 +24,6 @@
 
 - [x] Levels 26-500 in five blocks, 8x8 to 10x10, harder block by block (R18)
 - [x] Every level proven: one answer, no guessing (unit tests, simulator, CI rebuild check)
-- [x] Level list in groups of 50 (Oriole)
 - [x] Tests: 47 unit tests, browser tests, simulator (14,500 games on 500 levels, 0 stuck)
 - [ ] Play-test some late levels (300+): hard enough, or too hard?
 
