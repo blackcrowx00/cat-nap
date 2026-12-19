@@ -40,7 +40,7 @@ one row or column, then crossing out the rest of it.
 | **Full-screen video ad** after the level (a TikTok ad with a fake-looking cursor and "Install"). | Long, loud, easy to tap by mistake. | No ads, purchases, accounts or tracking (R17). |
 | Hints limited (6), undo limited (2), power-up behind an ad. | Help is rationed to push ads. | Unlimited undo (R8); free hints that cost a star (R10, R11). |
 | Pop-up "43% of players restarted the last level". | Pressure, and it means tracking. | Nothing like it. |
-| 10x10 cells are small on a phone; two pinks, two blues and two teals look alike. | Mis-taps and color mix-ups. | Cells stay at least 44px; thick borders between rugs and optional patterns (R14). |
+| 10x10 cells are small on a phone; two pinks, two blues and two teals look alike. | Mis-taps and color mix-ups. | Cells stay at least 44px up to 8x8 and 34px on bigger boards (R19); thick borders between rugs and optional patterns (R14). |
 | Score numbers that don't mean much. | Noise. | Stars (3 for no hints) and your best time. |
 | No sign that every level is fair. | Some puzzles in this genre need guessing. | Every level has one answer and is solvable without guessing; a test proves it (R12). |
 

@@ -44,3 +44,12 @@ or pinch-zoom). Logged in `docs/RULES.md` Open items.
 When a cat is placed, cells it rules out show a small dot (R6), which saves the
 player marking them by hand (the original does something similar). It can be
 turned off in Settings for a harder game.
+
+## 2026-12-19: Bigger boards with smaller cells, not pinch-zoom
+
+The owner asked for boards past 8x8. Levels 16-20 are 9x9 and 21-25 are 10x10
+(R18). On the smallest iPhone a 10x10 board only fits if its cells shrink to
+about 36px, so big boards may go down to 34px cells (R19); buttons stay 44px.
+Chosen over pinch-zoom because it's how the original plays, it needs no extra
+gesture, and drag-to-mark makes small cells easy to fill. The owner also said
+Undo and Hint may sit below the board on short screens (the page scrolls).

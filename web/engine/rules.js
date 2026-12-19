@@ -13,6 +13,12 @@ export const RULES = {
   hintStarCost: 1,
   // R8: undo has no limit (null). A number would cap undos per attempt.
   undoLimit: null,
+  // R19: smallest board cell, in screen pixels. Boards up to 8x8 keep the 44px
+  // tap rule; from bigBoardFrom cells wide, cells may shrink to bigBoardCellPx
+  // so a 10x10 board fits the smallest iPhone. Buttons always stay 44px.
+  cellPx: 44,
+  bigBoardFrom: 9,
+  bigBoardCellPx: 34,
 };
 
 // Settings the player can change in the Settings popup (defaults).

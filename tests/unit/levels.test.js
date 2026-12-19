@@ -5,6 +5,8 @@ import { LEVEL_CURVE, buildLevel } from '../../web/engine/levels.js';
 import { countSolutions, solveLogic } from '../../web/engine/solver.js';
 import { parseRugs } from '../../web/engine/grid.js';
 
+const RELEASED_0_1_0 = 2056395095;
+
 test('R12 every level has exactly one answer, and it is the stored one', () => {
   for (const l of LEVELS) {
     const { count, solutions } = countSolutions(l.size, parseRugs(l.rugs), 2);
@@ -23,8 +25,8 @@ test('R12 every level is solved by reasoning alone, and needs exactly its tech',
   }
 });
 
-test('R18 the 15 levels follow LEVEL_CURVE, growing from 5x5 to 8x8', () => {
-  assert.equal(LEVELS.length, 15);
+test('R18 the 25 levels follow LEVEL_CURVE, growing from 5x5 to 10x10', () => {
+  assert.equal(LEVELS.length, 25);
   assert.equal(LEVEL_CURVE.length, LEVELS.length);
   LEVELS.forEach((l, i) => {
     assert.equal(l.n, i + 1);
@@ -32,10 +34,22 @@ test('R18 the 15 levels follow LEVEL_CURVE, growing from 5x5 to 8x8', () => {
     assert.equal(l.tech, LEVEL_CURVE[i].tech);
   });
   assert.equal(LEVELS[0].size, 5);
-  assert.equal(LEVELS.at(-1).size, 8);
+  assert.equal(LEVELS[14].size, 8);
+  assert.deepEqual(LEVELS.slice(15, 20).map((l) => l.size), [9, 9, 9, 9, 9]);
+  assert.equal(LEVELS.at(-1).size, 10);
   for (let i = 1; i < LEVELS.length; i++) assert.ok(LEVELS[i].size >= LEVELS[i - 1].size, 'boards never shrink');
 });
 
 test('web/data/levels.js matches a fresh build (run npm run levels after changing the engine)', () => {
   for (const l of LEVELS) assert.deepEqual(buildLevel(l.n), l, `level ${l.n}`);
+});
+
+test('R18 levels already played never change (levels 1-15 as released in 0.1.0)', () => {
+  // A fingerprint of the first 15 levels as shipped. If this fails, a change
+  // altered levels people have played: add new levels after the old ones instead.
+  const fp = (l) => `${l.size}:${l.tech}:${l.rugs.join('')}:${l.answer.join('')}`;
+  const released = LEVELS.slice(0, 15).map(fp).join('|');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < released.length; i++) h = Math.imul(h ^ released.charCodeAt(i), 0x01000193) >>> 0;
+  assert.equal(h, RELEASED_0_1_0);
 });

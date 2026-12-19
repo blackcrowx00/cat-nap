@@ -51,9 +51,16 @@ Every rule has an ID. Each ID must appear in the name of at least one test
   by reasoning alone, never by guessing. The game's own reasoning solver
   (`web/engine/solver.js`) must finish it, and the hardest step it needs must be
   the level's `tech` in `LEVEL_CURVE`.
-- **R18 The curve.** Levels follow `LEVEL_CURVE`: 15 levels growing from a 5x5
-  board (5 cats, 5 rugs) to 8x8 (8 cats, 8 rugs), with harder reasoning steps
-  as they go.
+- **R18 The curve.** Levels follow `LEVEL_CURVE`: 25 levels growing from a 5x5
+  board (5 cats, 5 rugs) to 10x10 (10 cats, 10 rugs), with harder reasoning
+  steps as they go. Levels 1-15 go up to 8x8, 16-20 are 9x9, 21-25 are 10x10.
+  New levels are only ever added after the old ones, so a level never changes
+  once people have played it.
+- **R19 Big boards.** Board cells are at least `cellPx` (44) pixels on the
+  smallest iPhone, except on boards `bigBoardFrom` (9) or more cells wide,
+  where they may shrink to `bigBoardCellPx` (34) so the whole board fits the
+  screen width. The board never scrolls sideways; on a short screen the page
+  scrolls up and down instead. Buttons are always at least 44px.
 - **R15 Unlocking.** Levels open in order: finishing a level opens the next.
   Any open level can be played again; a level keeps its best stars and best
   time.
@@ -71,7 +78,4 @@ Every rule has an ID. Each ID must appear in the name of at least one test
 
 ## Open items
 
-- Boards bigger than 8x8 (the original game reaches 10x10). On the smallest
-  iPhone a 9x9 board makes cells smaller than the 44px tap-target rule.
-  Options: allow smaller cells for the board only, or add pinch-zoom. Ask the
-  owner before Phase 2.
+- (none)
