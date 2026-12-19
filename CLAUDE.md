@@ -44,6 +44,6 @@ This repo is the Cat Nap room of the owner's agent studio, Crow's Nest. Everythi
 - **Only approved work.** New work starts only when the owner asks. Ideas go to the owner as a one-line question, not a branch.
 - **Branches:** one task per branch, named `agent/<name>/<short-topic>`, for example `agent/starling/bigger-boards`.
 - **Pull requests:** every task ends in a pull request into `main` titled `<Name>: <what changed>`. If it's waiting on the owner, start the title with `[Needs you]` and say exactly what's needed in the first line.
-- **The gate:** nothing merges until Jack has reviewed it and `npm test`, `npm run test:e2e` and `npm run simulate` pass. Only the owner merges, or says "merge it".
+- **The gate:** nothing merges until Jack has reviewed it and `npm test`, `npm run test:e2e` and `npm run simulate` pass. Once Jack approves and the tests pass, Corvin merges and tells the owner afterwards (owner's decision, 2026-12-19). Pull requests marked `[Needs you]` wait for the owner. The owner can still merge anything, or say "hold" to stop a merge.
 - **Accessibility:** pages and guides made for the owner use the OpenDyslexic font for body text, bundled in the repo (no web fonts). Ask before changing fonts on the players' screens.
 - **Keep it cheap:** small tasks, short sessions, no exploring outside the task.
