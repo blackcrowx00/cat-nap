@@ -122,8 +122,9 @@ function startLevel(n) {
 
 function renderGame() {
   const s = game.state;
-  // Cells never shrink below 44px; on a short screen the page scrolls instead.
-  $('board').style.setProperty('--board-min', `${44 * s.size + 6}px`);
+  // R19: cells never shrink below their minimum; on a short screen the page scrolls instead.
+  const cellPx = s.size >= RULES.bigBoardFrom ? RULES.bigBoardCellPx : RULES.cellPx;
+  $('board').style.setProperty('--board-min', `${cellPx * s.size + 6}px`);
   drawBoard($('board'), s, { autoDots: progress.settings.autoDots, patterns: progress.settings.patterns, preview, flash });
   const done = new Set(rugsDone(s));
   let tray = '';

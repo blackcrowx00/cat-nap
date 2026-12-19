@@ -2,6 +2,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, openPage, progressSave, waitModal } from './harness.js';
 import { LEVELS } from '../../web/data/levels.js';
+import { RULES } from '../../web/engine/rules.js';
+
+const minCell = (size) => (size >= RULES.bigBoardFrom ? RULES.bigBoardCellPx : RULES.cellPx);
 
 let env;
 before(async () => {
@@ -21,7 +24,7 @@ const tooSmall = (page, selector) =>
   );
 
 test('every button is at least 44x44 on the smallest iPhone (home, levels, game, popups)', async () => {
-  const { page, context, errors } = await openPage(env, { phone: 'iphoneSE', save: progressSave(15) });
+  const { page, context, errors } = await openPage(env, { phone: 'iphoneSE', save: progressSave(25) });
   assert.deepEqual(await tooSmall(page, 'button'), []);
   await page.click('#settings-btn');
   await waitModal(page);
@@ -38,8 +41,8 @@ test('every button is at least 44x44 on the smallest iPhone (home, levels, game,
   await context.close();
 });
 
-test('every level fits the smallest iPhone with cells at least 44px and no sideways scrolling', async () => {
-  const { page, context } = await openPage(env, { phone: 'iphoneSE', save: progressSave(15) });
+test('R19 every level fits the smallest iPhone: 44px cells up to 8x8, big boards fill the width, no sideways scrolling', async () => {
+  const { page, context } = await openPage(env, { phone: 'iphoneSE', save: progressSave(25) });
   for (const lvl of LEVELS) {
     await page.click('#game-back').catch(() => {});
     await page.click('#levels-btn');
@@ -49,17 +52,18 @@ test('every level fits the smallest iPhone with cells at least 44px and no sidew
       const tools = document.querySelector('.tools').getBoundingClientRect();
       return { min: Math.min(...cells.map((r) => Math.min(r.width, r.height))), right: Math.max(...cells.map((r) => r.right)), width: innerWidth, scrollW: document.scrollingElement.scrollWidth, toolsBottom: tools.bottom, height: innerHeight };
     });
-    assert.ok(m.min >= 44, `level ${lvl.n}: cells ${m.min.toFixed(1)}px`);
+    assert.ok(m.min >= minCell(lvl.size), `level ${lvl.n}: cells ${m.min.toFixed(1)}px`);
     assert.ok(m.right <= m.width, `level ${lvl.n}: board runs off the screen`);
     assert.ok(m.scrollW <= m.width, `level ${lvl.n}: sideways scrolling`);
-    assert.ok(m.toolsBottom <= m.height, `level ${lvl.n}: buttons below the screen`);
+    // Undo and Hint may sit below the board on big boards (the owner's call, 2026-12-19).
+    if (lvl.size < RULES.bigBoardFrom) assert.ok(m.toolsBottom <= m.height, `level ${lvl.n}: buttons below the screen`);
   }
   await context.close();
 });
 
-test('in Safari with its toolbars on the smallest iPhone, board cells still stay at least 44px', async () => {
-  const { page, context } = await openPage(env, { phone: 'iphoneSESafari', save: progressSave(15) });
-  for (const n of [1, 15]) {
+test('R19 in Safari with its toolbars on the smallest iPhone, board cells keep their minimum size', async () => {
+  const { page, context } = await openPage(env, { phone: 'iphoneSESafari', save: progressSave(25) });
+  for (const n of [1, 15, 20, 25]) {
     await page.click('#game-back').catch(() => {});
     await page.click('#levels-btn');
     await page.click(`.level-btn[data-level="${n}"]`);
@@ -67,8 +71,15 @@ test('in Safari with its toolbars on the smallest iPhone, board cells still stay
       const cells = [...document.querySelectorAll('#board .cell')].map((c) => c.getBoundingClientRect());
       return { min: Math.min(...cells.map((r) => Math.min(r.width, r.height))), scrollW: document.scrollingElement.scrollWidth, width: innerWidth };
     });
-    assert.ok(m.min >= 44, `level ${n}: cells ${m.min.toFixed(1)}px`);
+    assert.ok(m.min >= minCell(LEVELS[n - 1].size), `level ${n}: cells ${m.min.toFixed(1)}px`);
     assert.ok(m.scrollW <= m.width, `level ${n}: sideways scrolling`);
   }
   await context.close();
+});
+
+test('R19 the big-board numbers: 44px cells up to 8x8, 34px from 9x9, and 10x10 fits the smallest iPhone', () => {
+  assert.equal(RULES.cellPx, 44);
+  assert.equal(RULES.bigBoardFrom, 9);
+  assert.equal(RULES.bigBoardCellPx, 34);
+  assert.ok(10 * RULES.bigBoardCellPx + 6 <= 375 - 12);
 });

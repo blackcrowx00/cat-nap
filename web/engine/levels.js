@@ -22,7 +22,17 @@ export const LEVEL_CURVE = [
   { size: 8, tech: 3 },
   { size: 8, tech: 3 },
   { size: 8, tech: 4 },
-  { size: 8, tech: 4 },
+  { size: 8, tech: 4 }, // 15
+  { size: 9, tech: 2 }, // 16: bigger boards (R19)
+  { size: 9, tech: 3 },
+  { size: 9, tech: 3 },
+  { size: 9, tech: 4 },
+  { size: 9, tech: 4 },
+  { size: 10, tech: 2 }, // 21
+  { size: 10, tech: 3 },
+  { size: 10, tech: 3 },
+  { size: 10, tech: 4 },
+  { size: 10, tech: 4 }, // 25
 ];
 
 /** The seed for level n. Changing this changes every level, so don't. */
