@@ -86,10 +86,35 @@ function renderHome() {
   show('home');
 }
 
+// The level list shows one group of levels at a time (a screen layout choice, not a rule).
+const PER_GROUP = 50;
+let levelGroup = null; // index of the group on show; null = the one holding the next level
+
 function renderLevels() {
+  const groupCount = Math.ceil(COUNT / PER_GROUP);
+  const current = game ? game.state.n : progress.unlocked;
+  if (levelGroup === null || levelGroup >= groupCount) levelGroup = Math.floor((current - 1) / PER_GROUP);
+  const row = $('level-groups');
+  row.innerHTML = '';
+  row.hidden = groupCount < 2;
+  for (let g = 0; g < groupCount; g++) {
+    const first = g * PER_GROUP + 1;
+    const last = Math.min(COUNT, first + PER_GROUP - 1);
+    const b = document.createElement('button');
+    b.className = 'group-btn';
+    b.dataset.group = g;
+    b.textContent = `${first}–${last}`;
+    b.setAttribute('aria-pressed', String(g === levelGroup));
+    b.disabled = !isOpen(progress, first);
+    b.addEventListener('click', () => {
+      levelGroup = g;
+      renderLevels();
+    });
+    row.appendChild(b);
+  }
   const grid = $('level-grid');
   grid.innerHTML = '';
-  for (const lvl of LEVELS) {
+  for (const lvl of LEVELS.slice(levelGroup * PER_GROUP, (levelGroup + 1) * PER_GROUP)) {
     const b = document.createElement('button');
     b.className = 'level-btn';
     b.dataset.level = lvl.n;
@@ -313,7 +338,10 @@ function wire() {
     if (!game && progress.best[COUNT]) renderLevels();
     else startLevel(game ? game.state.n : progress.unlocked);
   });
-  $('levels-btn').addEventListener('click', renderLevels);
+  $('levels-btn').addEventListener('click', () => {
+    levelGroup = null;
+    renderLevels();
+  });
   $('howto-btn').addEventListener('click', showHowTo);
   $('game-help').addEventListener('click', showHowTo);
   $('settings-btn').addEventListener('click', showSettings);

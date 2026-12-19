@@ -170,6 +170,22 @@ test('How to play opens by itself the first time, and only then', async () => {
   await context.close();
 });
 
+test('R15 the level list shows 50 levels at a time, opening on the group with the next level', async () => {
+  const { page, context, errors } = await openPage(env, { save: progressSave(120) });
+  await page.click('#levels-btn');
+  assert.equal(await page.locator('.group-btn').count(), 10);
+  assert.equal(await page.getAttribute('.group-btn[data-group="2"]', 'aria-pressed'), 'true');
+  assert.equal(await page.locator('.level-btn').count(), 50);
+  assert.equal(await page.getAttribute('.level-btn >> nth=0', 'data-level'), '101');
+  assert.equal(await page.isDisabled('.level-btn[data-level="121"]'), true);
+  assert.equal(await page.isDisabled('.group-btn[data-group="3"]'), true, 'a group with no open levels is locked');
+  await page.click('.group-btn[data-group="0"]');
+  await page.click('.level-btn[data-level="7"]');
+  assert.equal(await page.textContent('#game-title'), 'Level 7');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('locked levels cannot be opened from the level list (R15)', async () => {
   const { page, context } = await openPage(env, { save: progressSave(3) });
   await page.click('#levels-btn');

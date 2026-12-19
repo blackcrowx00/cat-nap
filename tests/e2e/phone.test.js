@@ -91,3 +91,18 @@ test('R19 the big-board numbers: 44px cells up to 8x8, 34px from 9x9, and 10x10 
   assert.equal(RULES.bigBoardCellPx, 34);
   assert.ok(10 * RULES.bigBoardCellPx + 6 <= 375 - 12);
 });
+
+test('R15 the level-group buttons and level buttons are at least 44x44 on the smallest iPhone', async () => {
+  const { page, context } = await openPage(env, { phone: 'iphoneSE', save: progressSave(500) });
+  await page.click('#levels-btn');
+  assert.equal(await page.locator('.group-btn').count(), 10);
+  assert.deepEqual(await tooSmall(page, '#levels button'), []);
+  const scrollW = await page.evaluate(() => document.scrollingElement.scrollWidth);
+  assert.ok(scrollW <= 375, 'no sideways scrolling');
+  // The last level opens from the list and fits the screen (R19).
+  await page.click('.level-btn[data-level="500"]');
+  assert.equal(await page.textContent('#game-title'), 'Level 500');
+  const min = await page.$$eval('#board .cell', (els) => Math.min(...els.map((e) => e.getBoundingClientRect().width)));
+  assert.ok(min >= RULES.bigBoardCellPx, `cells ${min.toFixed(1)}px`);
+  await context.close();
+});
